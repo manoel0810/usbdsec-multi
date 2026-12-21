@@ -165,7 +165,9 @@ EXTERN_C {
 /* ====================================================================== */
 
 // Coerencia de cache para codigo auto-modificado no Xenon: descarrega a dcache
-// para a RAM e invalida a icache do intervalo.
+// para a RAM (dcbst + sync) e sincroniza o pipeline (isync). Nao invalida a
+// icache: o XDK nao expoe __icbi. Funciona porque WgcBindToUser ainda nao roda
+// para controles USB no momento em que o plugin carrega.
 static void FlushCacheRange(void *addr, int len)
 {
 	const void *base = (const void *)addr;
